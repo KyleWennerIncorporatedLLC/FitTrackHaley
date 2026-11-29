@@ -261,6 +261,16 @@ svg.ring-svg { transform: rotate(-90deg); }
 /* ─── HISTORY ─────────────────────────────────────── */
 .history-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .history-filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.split-session { padding: 14px 0; border-top: 1px solid var(--border); }
+.split-session-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.split-session-title { font-size: 0.8rem; font-weight: 700; }
+.split-mode-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.split-mode-controls .modal-select { width: auto; min-width: 190px; padding: 7px 10px; font-size: 0.72rem; }
+.split-set-table { overflow-x: auto; margin-top: 10px; }
+.split-set-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.split-set-table th { padding: 6px 8px; text-align: left; color: var(--muted); font-size: 0.58rem; text-transform: uppercase; }
+.split-set-table td { padding: 7px 8px; border-top: 1px solid var(--border); font-size: 0.68rem; }
+.split-set-owner .modal-select { min-width: 130px; padding: 6px 8px; font-size: 0.68rem; }
 .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border2); background: transparent; color: var(--muted2); font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
 .filter-btn.active { background: var(--lime-dim); color: var(--lime); border-color: rgba(200,255,87,0.3); }
 
@@ -282,6 +292,14 @@ svg.ring-svg { transform: rotate(-90deg); }
 .modal-submit:hover { opacity: 0.88; }
 .modal-cancel { padding: 12px 20px; background: transparent; border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--muted2); font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: border-color 0.2s; }
 .modal-cancel:hover { border-color: var(--text); color: var(--text); }
+.gm-details-modal { width: 760px; max-height: 86vh; overflow-y: auto; }
+.gm-detail-exercise { padding: 14px 0; border-top: 1px solid var(--border); }
+.gm-detail-exercise:first-child { border-top: 0; }
+.gm-detail-name { font-size: 0.92rem; font-weight: 700; }
+.gm-detail-setup, .gm-detail-muscles { margin-top: 5px; color: var(--muted2); font-size: 0.7rem; }
+.gm-detail-sets { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.gm-detail-set { padding: 6px 9px; background: var(--s2); border-radius: var(--radius-sm); font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; }
+.gm-detail-btn { margin-left: 8px; padding: 3px 7px; border: 1px solid var(--border2); border-radius: 4px; background: transparent; color: var(--lime); font: inherit; font-size: 0.62rem; cursor: pointer; }
 .intensity-picker { display: flex; gap: 8px; }
 .int-btn { flex: 1; padding: 10px 0; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--s2); color: var(--muted2); font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s; text-align: center; }
 .int-btn.selected { background: var(--lime-dim); color: var(--lime); border-color: rgba(200,255,87,0.4); }
@@ -684,6 +702,10 @@ svg.ring-svg { transform: rotate(-90deg); }
       <button class="filter-btn" onclick="filterHistory('walking', this)">Walking</button>
       <button class="filter-btn" onclick="filterHistory('pilates', this)">Pilates</button>
     </div>
+    <div class="card" style="grid-column:1/-1;margin-bottom:16px">
+      <div class="card-label">Shared Gym Monster Sessions</div>
+      <div id="team-split-review-list"><div class="empty-state" style="padding:16px">Loading shared sessions...</div></div>
+    </div>
     <div class="history-grid">
       <div class="card" style="grid-column:1/-1">
         <div class="card-label">Workout History</div>
@@ -802,6 +824,14 @@ svg.ring-svg { transform: rotate(-90deg); }
   </div>
 </div>
 
+<div class="modal-overlay" id="gm-details-modal">
+  <div class="modal gm-details-modal">
+    <div class="modal-title" id="gm-details-title">WORKOUT DETAILS</div>
+    <div id="gm-details-body"></div>
+    <div class="modal-actions"><button class="modal-cancel" onclick="closeModal('gm-details-modal')">Close</button></div>
+  </div>
+</div>
+
 <button class="fab" id="fab-btn" onclick="openWorkoutModal(false)" style="display:none">+ LOG WORKOUT</button>
 <div class="toast" id="toast"></div>
 
@@ -822,6 +852,7 @@ let selectedIntensity = 3;
 let selectedMealTag = null;
 let waterOz = 0;
 let allWorkouts = [];
+let sharedGymSessions = [];
 let currentFilter = 'all';
 
 // ─────────────────────────────────────────────────────
@@ -1366,7 +1397,7 @@ function renderWorkoutRows(tbodyId, workouts) {
 	  return `<tr>
       <td class="workout-date">${fmtDate(w.logged_at)}</td>
       <td>${eqTag}</td>
-      <td class="workout-focus">${w.focus_area || '—'}</td>
+      <td class="workout-focus">${w.focus_area || '—'}${w.source === 'speediance_api' ? `<button class="gm-detail-btn" onclick="showGymWorkoutDetails(${Number(w.id)})">Details</button>` : ''}</td>
       <td class="workout-duration">${w.duration_mins ? w.duration_mins + ' min' : '—'}</td>
       <td class="workout-duration">${w.calories ? w.calories + ' cal' : '—'}</td>
       <td class="workout-duration">${w.avg_heart_rate ? w.avg_heart_rate + ' bpm' : '—'}</td>
@@ -1375,6 +1406,35 @@ function renderWorkoutRows(tbodyId, workouts) {
       <td>${src}</td>
     </tr>`;
   }).join('');
+}
+
+function escapeGymDetail(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+}
+
+async function showGymWorkoutDetails(workoutId) {
+  try {
+    const data = await api(`/gm/workouts/${workoutId}`);
+    if (!data) return;
+    const session = data.session || {};
+    document.getElementById('gm-details-title').textContent = `${session.title || 'GYM MONSTER'} · ${session.started_at ? fmtDate(session.started_at) : ''}`;
+    const exercises = data.exercises || [];
+    document.getElementById('gm-details-body').innerHTML = exercises.length ? exercises.map(exercise => {
+      const setup = Object.entries(exercise.setup || {}).filter(([, value]) => value).map(([key, value]) => `${key}: ${escapeGymDetail(value)}`).join(' · ');
+      const muscles = [...(exercise.primary || []), ...(exercise.secondary || [])].map(muscle => escapeGymDetail(muscle.replaceAll('_', ' '))).join(' · ');
+      const sets = (exercise.sets || []).map(set => {
+        const work = set.time_secs ? `${set.time_secs}s` : `${set.reps ?? '—'} reps`;
+        const weight = set.weight == null ? '' : ` · ${set.weight} lb`;
+        const side = set.side === 1 ? ' · Left' : set.side === 2 ? ' · Right' : '';
+        return `<span class="gm-detail-set">Set ${set.set}: ${work}${weight}${side}</span>`;
+      }).join('');
+      return `<section class="gm-detail-exercise"><div class="gm-detail-name">${escapeGymDetail(exercise.name)}</div><div class="gm-detail-setup">${setup || 'Setup not in catalog'}</div><div class="gm-detail-muscles">${muscles}</div><div class="gm-detail-sets">${sets}</div></section>`;
+    }).join('') : '<div class="empty-state">No set details available for this workout.</div>';
+    openModal('gm-details-modal');
+  } catch (error) {
+    console.error('Gym Monster details error:', error);
+    showToast('Could not load workout details');
+  }
 }
 
 // ─────────────────────────────────────────────────────
@@ -1444,6 +1504,7 @@ async function loadHistory() {
     allWorkouts = data || [];
     mergePilatesIntoAllWorkouts();
     renderHistoryTable(allWorkouts);
+    await loadTeamSplitReview();
   } catch(e) { console.error('History load error:', e); }
 }
 
@@ -1467,6 +1528,78 @@ function mergePilatesIntoAllWorkouts() {
   const newWorkouts = calendarWorkouts.filter(w => !existingKeys.has(`${fmtDate(w.logged_at)}|${(w.focus_area||'').toLowerCase()}`));
   if (!newWorkouts.length) return;
   allWorkouts = [...allWorkouts, ...newWorkouts].sort((a, b) => new Date(b.logged_at) - new Date(a.logged_at));
+}
+
+async function loadTeamSplitReview() {
+  const container = document.getElementById('team-split-review-list');
+  if (!container) return;
+  try {
+    const sessions = await api(`/gm/sessions?user_id=${userId}&days=90`);
+    sharedGymSessions = (sessions || []).filter(session => session.account === 'team');
+    renderTeamSplitReview();
+  } catch (error) {
+    container.innerHTML = '<div class="empty-state" style="padding:16px">Split review is unavailable. Check that the updated Gym Monster API is deployed.</div>';
+    console.error('Team split review error:', error);
+  }
+}
+
+function renderTeamSplitReview() {
+  const container = document.getElementById('team-split-review-list');
+  if (!container) return;
+  if (!sharedGymSessions.length) {
+    container.innerHTML = '<div class="empty-state" style="padding:16px">No shared Gym Monster sessions found in the last 90 days.</div>';
+    return;
+  }
+  container.innerHTML = sharedGymSessions.map(session => {
+    const participants = session.participants || [];
+    const first = participants[0]?.name || 'Person A';
+    const second = participants[1]?.name || 'Person B';
+    const modes = [
+      ['alternate', `Alternate · ${first} first`], ['alternate_rev', `Alternate · ${second} first`],
+      ['sides', 'Split left/right handles'], ['a_only', `${first} only`], ['b_only', `${second} only`],
+    ];
+    const modeOptions = modes.map(([value, label]) =>
+      `<option value="${value}" ${session.assign_mode === value ? 'selected' : ''}>${escapeGymDetail(label)}</option>`
+    ).join('');
+    const rows = (session.sets || []).map(set => {
+      const ownerOptions = (set.user_id == null ? '<option value="" selected>Unassigned</option>' : '') +
+        participants.map(person => `<option value="${person.user_id}" ${Number(set.user_id) === Number(person.user_id) ? 'selected' : ''}>${escapeGymDetail(person.name)}</option>`).join('');
+      const side = set.side === 1 ? ' · Left' : set.side === 2 ? ' · Right' : '';
+      const work = set.time_secs ? `${set.time_secs}s` : `${set.reps ?? '—'} reps`;
+      const weight = set.weight == null ? '—' : `${Number(set.weight).toFixed(1)} lb`;
+      return `<tr><td>${escapeGymDetail(set.exercise_name)}${side}</td><td>${set.set_index}</td><td>${work}</td><td>${weight}</td><td>${escapeGymDetail(set.user_name || 'Unassigned')}</td><td class="split-set-owner"><select class="modal-select" aria-label="Set ${set.id} owner" onchange="reassignTeamSet(${set.id}, this.value)">${ownerOptions}</select></td></tr>`;
+    }).join('');
+    return `<article class="split-session"><div class="split-session-head"><div><div class="split-session-title">${fmtDate(session.started_at)} · ${escapeGymDetail(session.title || 'Gym Monster')}</div><div class="routine-preview-setup">${session.sets?.length || 0} assigned set rows</div></div><div class="split-mode-controls"><select class="modal-select" id="split-mode-${session.id}" aria-label="Split mode for ${escapeGymDetail(session.title || 'session')}">${modeOptions}</select><button class="quick-btn" type="button" onclick="applyTeamSplit(${session.id})">Apply mode</button></div></div><details><summary>Review sets and participants</summary><div class="split-set-table"><table><thead><tr><th>Exercise</th><th>Set</th><th>Work</th><th>Weight</th><th>Assigned</th><th>Reassign</th></tr></thead><tbody>${rows}</tbody></table></div></details></article>`;
+  }).join('');
+}
+
+async function applyTeamSplit(sessionId) {
+  const session = sharedGymSessions.find(item => Number(item.id) === Number(sessionId));
+  const mode = document.getElementById(`split-mode-${sessionId}`)?.value;
+  if (!session || !mode || mode === session.assign_mode) return;
+  if (!confirm('Changing the split mode clears individual set corrections for this session. Continue?')) return;
+  try {
+    await api(`/gm/sessions/${sessionId}/assign`, 'POST', { mode });
+    await loadHistory();
+    await loadDashboard();
+    showToast('Session split updated');
+  } catch (error) {
+    console.error('Apply team split error:', error);
+    showToast('Could not update session split');
+  }
+}
+
+async function reassignTeamSet(setId, userIdValue) {
+  if (!userIdValue) return;
+  try {
+    await api(`/gm/sets/${setId}`, 'PATCH', { user_id: Number(userIdValue) });
+    await loadHistory();
+    await loadDashboard();
+    showToast('Set assignment updated');
+  } catch (error) {
+    console.error('Set reassignment error:', error);
+    showToast('Could not reassign set');
+  }
 }
 
 function renderHistoryTable(workouts) {
