@@ -123,38 +123,6 @@ nav { position: sticky; top: 0; z-index: 200; display: flex; align-items: center
 .quick-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border2); background: var(--s2); color: var(--text); font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
 .quick-btn:hover { border-color: var(--lime); color: var(--lime); }
 
-/* ─── WATER CARD ──────────────────────────────────── */
-.water-card { grid-column: 3 / 4; grid-row: 1 / 3; }
-.water-visual { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 8px 0; }
-.water-circle { position: relative; width: 130px; height: 130px; }
-.water-circle svg { transform: rotate(-90deg); }
-.water-circle-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.water-oz { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; color: var(--blue); line-height: 1; }
-.water-goal-text { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--muted2); }
-.water-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.water-add-btn { padding: 7px 14px; border-radius: 20px; background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(62,184,255,0.3); font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-.water-add-btn:hover { background: rgba(62,184,255,0.22); }
-
-/* ─── VITAMINS ────────────────────────────────────── */
-.vitamin-list { display: flex; flex-direction: column; gap: 8px; }
-.vitamin-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--s2); border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; transition: all 0.2s; }
-.vitamin-row:hover { border-color: var(--border2); }
-.vitamin-row.taken { opacity: 0.5; }
-.vitamin-row.taken .vitamin-name { text-decoration: line-through; }
-.vitamin-name { font-size: 0.82rem; font-weight: 600; }
-.vitamin-schedule { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted2); text-transform: uppercase; }
-.vitamin-check { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; transition: all 0.2s; }
-.vitamin-row.taken .vitamin-check { background: var(--lime); border-color: var(--lime); color: var(--bg); }
-
-/* ─── MEALS ───────────────────────────────────────── */
-.meal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-.meal-slot { padding: 12px 14px; background: var(--s2); border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; position: relative; min-height: 70px; }
-.meal-slot:hover { border-color: var(--border2); }
-.meal-slot-name { font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted2); margin-bottom: 6px; }
-.meal-tag-display { font-size: 0.88rem; font-weight: 700; }
-.meal-tag-clean { color: var(--lime); } .meal-tag-okay { color: var(--blue); } .meal-tag-cheat { color: var(--orange); }
-.meal-tag-empty { color: var(--muted); font-weight: 400; font-size: 0.78rem; }
-
 /* ─── DASHBOARD GRID ──────────────────────────────── */
 .dash-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
 .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem; letter-spacing: 2px; line-height: 1; }
@@ -343,11 +311,6 @@ svg.ring-svg { transform: rotate(-90deg); }
 .intensity-picker { display: flex; gap: 8px; }
 .int-btn { flex: 1; padding: 10px 0; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--s2); color: var(--muted2); font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s; text-align: center; }
 .int-btn.selected { background: var(--lime-dim); color: var(--lime); border-color: rgba(200,255,87,0.4); }
-.meal-tag-btns { display: flex; gap: 10px; }
-.meal-tag-btn { flex: 1; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--s2); font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.15s; }
-.meal-tag-btn.clean.selected { background: var(--lime-dim); color: var(--lime); border-color: rgba(200,255,87,0.4); }
-.meal-tag-btn.okay.selected { background: var(--blue-dim); color: var(--blue); border-color: rgba(62,184,255,0.4); }
-.meal-tag-btn.cheat.selected { background: var(--orange-dim); color: var(--orange); border-color: rgba(255,112,67,0.4); }
 
 /* ─── FAB / TOAST ─────────────────────────────────── */
 .fab { position: fixed; bottom: 28px; right: 28px; z-index: 400; padding: 14px 26px; background: var(--lime); color: var(--bg); border: none; border-radius: 50px; font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 2px; cursor: pointer; box-shadow: 0 6px 28px var(--lime-glow); transition: transform 0.2s, box-shadow 0.2s; }
@@ -357,13 +320,6 @@ svg.ring-svg { transform: rotate(-90deg); }
 .empty-state { text-align: center; padding: 32px; color: var(--muted); font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; }
 
 /* ─── SETTINGS ────────────────────────────────────── */
-.vitamin-settings-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--s2); border-radius: var(--radius-sm); margin-bottom: 6px; border: 1px solid var(--border); transition: border-color 0.2s; }
-.vitamin-settings-row:hover { border-color: var(--border2); }
-.vitamin-settings-left { display: flex; flex-direction: column; gap: 2px; }
-.vitamin-settings-name { font-size: 0.84rem; font-weight: 600; }
-.vitamin-settings-schedule { font-size: 0.62rem; font-family: 'JetBrains Mono', monospace; color: var(--muted2); text-transform: uppercase; letter-spacing: 1px; }
-.vitamin-delete-btn { background: transparent; border: 1px solid var(--border2); color: var(--muted); border-radius: 6px; padding: 4px 10px; font-size: 0.7rem; font-weight: 700; cursor: pointer; font-family: 'Syne', sans-serif; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
-.vitamin-delete-btn:hover { border-color: var(--orange); color: var(--orange); }
 .schedule-row { display: grid; grid-template-columns: 80px 1fr 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .schedule-row:last-child { border-bottom: none; }
 .schedule-day-label { font-size: 0.72rem; font-weight: 700; color: var(--muted2); text-transform: uppercase; letter-spacing: 1px; }
@@ -377,6 +333,41 @@ svg.ring-svg { transform: rotate(-90deg); }
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--s3); border-radius: 4px; }
+.settings-grid { grid-template-columns: 1fr 1fr; }
+
+/* ─── PHONES ──────────────────────────────────────── */
+@media (max-width: 760px) {
+  body::after { display: none; } /* full-screen noise filter makes phones scroll slowly */
+  .page { padding: 12px 12px 96px; }
+  .card { padding: 16px; }
+  nav { flex-wrap: wrap; height: auto; padding: 8px 12px 6px; row-gap: 4px; backdrop-filter: none; background: var(--bg); }
+  .nav-tabs { order: 3; width: 100%; }
+  .nav-tab { flex: 1 1 auto; padding: 10px 2px; text-align: center; font-size: 0.7rem; letter-spacing: 0; }
+  .today-grid, .history-grid, .settings-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .today-grid > .card, .dash-grid > .card[style*="grid-column"], .history-grid > .card, .settings-grid > .card { grid-column: 1 / -1 !important; }
+  .stat-val { font-size: 2.5rem; }
+  .schedule-card { order: -2; }
+  .pilates-classes-card { order: -1; }
+  .dash-grid > .card:has(#stat-points) { grid-column: 1 / -1; }
+  .schedule-inner { flex-direction: column; align-items: stretch; }
+  .complete-btn { white-space: normal; }
+  #muscle-map-wrap { gap: 8px !important; }
+  .muscle-body { flex: 0 0 calc(50% - 4px); min-width: 0; margin-bottom: 8px !important; }
+  .muscle-body svg { width: 100%; max-width: 150px; height: auto; transform: none !important; }
+  .rings-row { flex-wrap: wrap; }
+  .history-filters { flex-wrap: wrap; }
+  .workout-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .workout-table th, .workout-table td { padding-left: 8px; padding-right: 8px; }
+  .workout-table .workout-focus { min-width: 130px; white-space: normal; }
+  .plan-view-heading { flex-wrap: wrap; }
+  .routine-actions { flex-wrap: wrap; justify-content: flex-start; }
+  .plan-view-heading .modal-field { min-width: 0; width: 100%; }
+  .login-box { width: 92vw; max-width: 360px; padding: 36px 24px; }
+  .modal { padding: 22px 18px; max-height: 90vh; overflow-y: auto; }
+  /* Below 16px, iPhones zoom the page when a field is tapped. */
+  .modal-input, .modal-select, .modal-textarea, .login-field { font-size: 16px; }
+}
 </style>
 </head>
 <body>
@@ -436,41 +427,29 @@ svg.ring-svg { transform: rotate(-90deg); }
         </div>
       </div>
 
-      <!-- Water -->
-      <div class="card water-card">
-        <div class="card-accent-bar" style="background:var(--blue)"></div>
-        <div class="card-label">Water Intake</div>
-        <div class="water-visual">
-          <div class="water-circle">
-            <svg width="130" height="130" viewBox="0 0 130 130">
-              <circle cx="65" cy="65" r="54" fill="none" stroke="var(--s2)" stroke-width="10"/>
-              <circle cx="65" cy="65" r="54" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" id="water-ring-circle" stroke-dasharray="339.3" stroke-dashoffset="339.3" style="transition:stroke-dashoffset 0.8s ease"/>
-            </svg>
-            <div class="water-circle-text">
-              <div class="water-oz" id="water-oz-display">0</div>
-              <div class="water-goal-text">/ 100 oz</div>
-            </div>
-          </div>
-          <div class="water-btns">
-            <button class="water-add-btn" onclick="addWater(8)">+8 oz</button>
-            <button class="water-add-btn" onclick="addWater(16)">+16 oz</button>
-            <button class="water-add-btn" onclick="addWater(24)">+24 oz</button>
-          </div>
+      <!-- Steps -->
+      <div class="card">
+        <div class="card-accent-bar" style="background:var(--lime)"></div>
+        <div class="card-label">Steps Today</div>
+        <div class="stat-val" style="color:var(--lime);font-size:2.8rem" id="stat-steps">—</div>
+        <div class="stat-sub" id="stat-steps-sub">/ 10,000 goal</div>
+        <div style="margin-top:12px;height:6px;background:var(--s3);border-radius:3px;overflow:hidden">
+          <div id="steps-progress-bar" style="height:100%;border-radius:3px;background:linear-gradient(90deg,var(--lime),var(--blue));width:0%;transition:width 1s ease"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted2)" id="stat-distance">— km</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted2)" id="stat-active-cal">— cal active</span>
         </div>
       </div>
 
-      <!-- Vitamins -->
-      <div class="card vitamins-card">
+      <!-- Pilates Classes -->
+      <div class="card pilates-classes-card" style="grid-column:1/-1">
         <div class="card-accent-bar" style="background:var(--pink)"></div>
-        <div class="card-label">Vitamins</div>
-        <div class="vitamin-list" id="vitamin-list"><div class="empty-state">Loading...</div></div>
-      </div>
-
-      <!-- Meals -->
-      <div class="card meals-card">
-        <div class="card-accent-bar" style="background:var(--orange)"></div>
-        <div class="card-label">Meals Today</div>
-        <div class="meal-grid" id="meal-grid"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div class="card-label" style="margin:0">Pilates Classes</div>
+          <button onclick="fetchPilatesClasses()" style="background:transparent;border:1px solid var(--border2);color:var(--muted2);border-radius:6px;padding:3px 10px;font-size:0.65rem;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:0.5px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--pink)';this.style.color='var(--pink)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--muted2)'">↻ Refresh</button>
+        </div>
+        <div id="pilates-classes-wrap"><div class="empty-state">Fetching calendar...</div></div>
       </div>
 
       <!-- Muscle Recovery Map -->
@@ -480,7 +459,7 @@ svg.ring-svg { transform: rotate(-90deg); }
         <div id="muscle-map-wrap" style="display:flex;gap:64px;justify-content:center;align-items:flex-start;flex-wrap:wrap">
 
           <!-- Front SVG — paths from bodyFemaleFront.ts, scale(0.14986,0.16905) translate(50,40) maps viewBox -50 -40 734 1538 → 110x260 -->
-          <div style="text-align:center; margin-bottom: 120px">
+          <div class="muscle-body" style="text-align:center; margin-bottom: 120px">
             <div style="font-size:0.58rem;font-family:'JetBrains Mono',monospace;color:var(--muted2);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">Front</div>
             <svg id="muscle-front" viewBox="0 0 110 260" width="110" style="overflow:visible; transform: scale(1.8); transform-origin: top center;">
               <g transform="scale(0.14986,0.16905) translate(50,40)">
@@ -534,7 +513,7 @@ svg.ring-svg { transform: rotate(-90deg); }
           </div>
 
           <!-- Back SVG — paths from bodyFemaleBack.ts, scale(0.14212,0.17956) translate(-756,0) -->
-          <div style="text-align:center; margin-bottom: 120px">
+          <div class="muscle-body" style="text-align:center; margin-bottom: 120px">
             <div style="font-size:0.58rem;font-family:'JetBrains Mono',monospace;color:var(--muted2);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">Back</div>
             <svg id="muscle-back" viewBox="0 0 110 260" width="110" style="overflow:visible; transform: scale(1.8); transform-origin: top center;">
               <g transform="scale(0.14212,0.17956) translate(-756,0)">
@@ -592,33 +571,8 @@ svg.ring-svg { transform: rotate(-90deg); }
       </div>
 
 
-      <!-- Steps -->
-      <div class="card">
-        <div class="card-accent-bar" style="background:var(--lime)"></div>
-        <div class="card-label">Steps Today</div>
-        <div class="stat-val" style="color:var(--lime);font-size:2.8rem" id="stat-steps">—</div>
-        <div class="stat-sub" id="stat-steps-sub">/ 10,000 goal</div>
-        <div style="margin-top:12px;height:6px;background:var(--s3);border-radius:3px;overflow:hidden">
-          <div id="steps-progress-bar" style="height:100%;border-radius:3px;background:linear-gradient(90deg,var(--lime),var(--blue));width:0%;transition:width 1s ease"></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;margin-top:8px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted2)" id="stat-distance">— km</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted2)" id="stat-active-cal">— cal active</span>
-        </div>
-      </div>
-
-      <!-- Pilates Classes -->
-      <div class="card" style="grid-column:1/-1">
-        <div class="card-accent-bar" style="background:var(--pink)"></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-          <div class="card-label" style="margin:0">Pilates Classes</div>
-          <button onclick="fetchPilatesClasses()" style="background:transparent;border:1px solid var(--border2);color:var(--muted2);border-radius:6px;padding:3px 10px;font-size:0.65rem;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:0.5px;transition:all 0.2s" onmouseover="this.style.borderColor='var(--pink)';this.style.color='var(--pink)'" onmouseout="this.style.borderColor='var(--border2)';this.style.color='var(--muted2)'">↻ Refresh</button>
-        </div>
-        <div id="pilates-classes-wrap"><div class="empty-state">Fetching calendar...</div></div>
-      </div>
-
       <!-- Club Pilates totals -->
-      <div class="card" style="grid-column:1/-1">
+      <div class="card">
         <div class="card-accent-bar" style="background:var(--pink)"></div>
         <div class="card-label">Club Pilates Stats</div>
         <div id="pilates-stats-wrap"><div class="empty-state">Fetching calendar...</div></div>
@@ -831,7 +785,7 @@ svg.ring-svg { transform: rotate(-90deg); }
 <!-- ═══ SETTINGS TAB ═══════════════════════════════ -->
 <div class="tab-panel" id="tab-settings" style="display:none">
   <div class="page">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="settings-grid" style="display:grid;gap:16px;">
 
       <div class="card" style="grid-column:1/-1">
         <div class="card-accent-bar" style="background:var(--lime)"></div>
@@ -842,21 +796,6 @@ svg.ring-svg { transform: rotate(-90deg); }
           <span id="peloton-sync-status" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted2)"></span>
           <span id="gm-sync-status" role="status" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted2)"></span>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-accent-bar" style="background:var(--pink)"></div>
-        <div class="card-label">Vitamin Configuration</div>
-        <div style="display:flex;gap:8px;margin-bottom:16px;">
-          <input class="modal-input" type="text" id="vit-name-input" placeholder="Vitamin name e.g. Vitamin D3" style="flex:1;margin:0">
-          <select class="modal-select" id="vit-schedule-input" style="width:120px;margin:0">
-            <option value="morning">Morning</option>
-            <option value="evening">Evening</option>
-            <option value="both">Both</option>
-          </select>
-          <button class="complete-btn" style="padding:10px 18px;font-size:0.85rem" onclick="addVitamin()">ADD</button>
-        </div>
-        <div id="settings-vitamin-list"><div class="empty-state">Loading...</div></div>
       </div>
 
       <div class="card">
@@ -909,27 +848,6 @@ svg.ring-svg { transform: rotate(-90deg); }
     <div class="modal-actions">
       <button class="modal-cancel" onclick="closeModal('workout-modal')">Cancel</button>
       <button class="modal-submit" onclick="submitWorkout()">LOG IT</button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ MEAL MODAL ═════════════════════════════════ -->
-<div class="modal-overlay" id="meal-modal">
-  <div class="modal">
-    <div class="modal-title" id="meal-modal-title">LOG MEAL</div>
-    <input type="hidden" id="meal-type-hidden">
-    <div class="modal-field">
-      <label class="modal-label">How was it?</label>
-      <div class="meal-tag-btns">
-        <button class="meal-tag-btn clean" onclick="selectMealTag('clean')">✅ Clean</button>
-        <button class="meal-tag-btn okay" onclick="selectMealTag('okay')">👍 Okay</button>
-        <button class="meal-tag-btn cheat" onclick="selectMealTag('cheat')">🍕 Cheat</button>
-      </div>
-    </div>
-    <div class="modal-field"><label class="modal-label">Notes (optional)</label><input class="modal-input" type="text" id="meal-notes" placeholder="What did you have?"></div>
-    <div class="modal-actions">
-      <button class="modal-cancel" onclick="closeModal('meal-modal')">Cancel</button>
-      <button class="modal-submit" onclick="submitMeal()">SAVE</button>
     </div>
   </div>
 </div>
@@ -1037,8 +955,6 @@ let userId = localStorage.getItem('ft_user_id');
 let userName = localStorage.getItem('ft_name');
 let dashData = null;
 let selectedIntensity = 3;
-let selectedMealTag = null;
-let waterOz = 0;
 let allWorkouts = [];
 let sharedGymSessions = [];
 let currentFilter = 'all';
@@ -1229,9 +1145,6 @@ function renderTodayStatic() {
   const today = new Date();
   document.getElementById('today-day-label').textContent =
     `${days[today.getDay()]} · ${today.toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' })}`;
-  renderMealGrid([]);
-  renderVitamins([]);
-  renderWaterRing(0);
 }
 
 function renderTodayDynamic() {
@@ -1254,10 +1167,6 @@ function renderTodayDynamic() {
     titleEl.innerHTML = 'REST DAY';
     metaEl.innerHTML = '<span class="eq-tag eq-rest">Recovery</span>';
   }
-  waterOz = dashData.water?.today_oz || 0;
-  renderWaterRing(waterOz);
-  renderVitamins(dashData.vitamins || []);
-  renderMealGrid(dashData.meals_today || []);
   const steps = dashData.steps;
   const stepGoal = 10000;
   if (steps) {
@@ -2196,35 +2105,6 @@ async function deleteSelectedRoutine() {
 }
 
 
-function renderWaterRing(oz) {
-  const circ = 339.3;
-  document.getElementById('water-oz-display').textContent = Math.round(oz);
-  document.getElementById('water-ring-circle').style.strokeDashoffset = circ - (circ * Math.min(oz / 100, 1));
-}
-
-function renderVitamins(vitamins) {
-  const el = document.getElementById('vitamin-list');
-  if (!vitamins.length) { el.innerHTML = '<div class="empty-state">No vitamins configured</div>'; return; }
-  el.innerHTML = vitamins.map(v => `
-    <div class="vitamin-row ${v.taken ? 'taken' : ''}" onclick="toggleVitamin('${v.vitamin_name}', ${v.taken})">
-      <div><div class="vitamin-name">${v.vitamin_name}</div><div class="vitamin-schedule">${v.schedule}</div></div>
-      <div class="vitamin-check">${v.taken ? '✓' : ''}</div>
-    </div>`).join('');
-}
-
-function renderMealGrid(meals) {
-  const types = ['breakfast','lunch','dinner','snack'];
-  const mealMap = {};
-  meals.forEach(m => mealMap[m.meal_type] = m);
-  document.getElementById('meal-grid').innerHTML = types.map(type => {
-    const m = mealMap[type];
-    const tagHtml = m
-      ? `<div class="meal-tag-display meal-tag-${m.tag}">${m.tag === 'clean' ? '✅ Clean' : m.tag === 'okay' ? '👍 Okay' : '🍕 Cheat'}</div>${m.notes ? `<div style="font-size:0.65rem;color:var(--muted2);margin-top:4px">${m.notes}</div>` : ''}`
-      : `<div class="meal-tag-empty">Tap to log</div>`;
-    return `<div class="meal-slot" onclick="openMealModal('${type}')"><div class="meal-slot-name">${type}</div>${tagHtml}</div>`;
-  }).join('');
-}
-
 // ─────────────────────────────────────────────────────
 // DASHBOARD TAB
 // ─────────────────────────────────────────────────────
@@ -2681,7 +2561,7 @@ function filterHistory(filter, btn) {
 // SETTINGS TAB
 // ─────────────────────────────────────────────────────
 async function loadSettings() {
-  await Promise.all([loadVitaminSettings(), loadScheduleSettings()]);
+  await loadScheduleSettings();
 }
 
 async function syncPeloton() {
@@ -2716,44 +2596,6 @@ async function syncGymMonster() {
   } finally {
     btn.disabled = false; btn.textContent = '🏋 Sync Gym Monster Now';
   }
-}
-
-async function loadVitaminSettings() {
-  const el = document.getElementById('settings-vitamin-list');
-  try { renderVitaminSettings(await api(`/vitamins/config/${userId}`) || []); }
-  catch(e) { el.innerHTML = '<div class="empty-state">Error loading vitamins</div>'; }
-}
-
-function renderVitaminSettings(vitamins) {
-  const el = document.getElementById('settings-vitamin-list');
-  if (!vitamins.length) { el.innerHTML = '<div class="empty-state">No vitamins added yet</div>'; return; }
-  el.innerHTML = vitamins.map(v => `
-    <div class="vitamin-settings-row">
-      <div class="vitamin-settings-left"><div class="vitamin-settings-name">${v.vitamin_name}</div><div class="vitamin-settings-schedule">${v.schedule}</div></div>
-      <button class="vitamin-delete-btn" onclick="deleteVitamin(${v.id}, '${v.vitamin_name}')">Remove</button>
-    </div>`).join('');
-}
-
-async function addVitamin() {
-  const name = document.getElementById('vit-name-input').value.trim();
-  const schedule = document.getElementById('vit-schedule-input').value;
-  if (!name) { showToast('Enter a vitamin name first'); return; }
-  try {
-    await api('/vitamins/config', 'POST', { vitamin_name: name, schedule });
-    document.getElementById('vit-name-input').value = '';
-    showToast(`✓ ${name} added`);
-    await loadVitaminSettings();
-    renderVitamins(await api(`/vitamins/today/${userId}`) || []);
-  } catch(e) { showToast('Error adding vitamin'); }
-}
-
-async function deleteVitamin(id, name) {
-  try {
-    await api(`/vitamins/config/${id}`, 'DELETE');
-    showToast(`${name} removed`);
-    await loadVitaminSettings();
-    renderVitamins(await api(`/vitamins/today/${userId}`) || []);
-  } catch(e) { showToast('Error removing vitamin'); }
 }
 
 const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -2803,53 +2645,6 @@ async function saveScheduleDay(dayOfWeek) {
 // ─────────────────────────────────────────────────────
 // ACTIONS
 // ─────────────────────────────────────────────────────
-async function addWater(oz) {
-  try {
-    const res = await api('/water', 'POST', { oz_amount: oz });
-    waterOz = res.today_total_oz;
-    renderWaterRing(waterOz);
-    showToast(`+${oz} oz · ${Math.round(waterOz)} oz today`);
-  } catch(e) { showToast('Error logging water'); }
-}
-
-async function toggleVitamin(name, alreadyTaken) {
-  if (alreadyTaken) return;
-  try {
-    await api('/vitamins/log', 'POST', { vitamin_name: name });
-    renderVitamins(await api(`/vitamins/today/${userId}`) || []);
-    showToast(`✓ ${name} logged`);
-  } catch(e) { showToast('Error logging vitamin'); }
-}
-
-function openMealModal(mealType) {
-  selectedMealTag = null;
-  document.getElementById('meal-type-hidden').value = mealType;
-  document.getElementById('meal-modal-title').textContent = `LOG ${mealType.toUpperCase()}`;
-  document.getElementById('meal-notes').value = '';
-  document.querySelectorAll('.meal-tag-btn').forEach(b => b.classList.remove('selected'));
-  openModal('meal-modal');
-}
-
-function selectMealTag(tag) {
-  selectedMealTag = tag;
-  document.querySelectorAll('.meal-tag-btn').forEach(b => b.classList.remove('selected'));
-  document.querySelector(`.meal-tag-btn.${tag}`).classList.add('selected');
-}
-
-async function submitMeal() {
-  if (!selectedMealTag) { showToast('Please select clean / okay / cheat'); return; }
-  const mealType = document.getElementById('meal-type-hidden').value;
-  const notes = document.getElementById('meal-notes').value;
-  try {
-    await api('/meals', 'POST', { meal_type: mealType, tag: selectedMealTag, notes });
-    closeModal('meal-modal');
-    showToast(`${mealType} logged as ${selectedMealTag}`);
-    const meals = await api(`/meals/${userId}?limit=4`);
-    const today = new Date().toDateString();
-    renderMealGrid((meals || []).filter(m => new Date(m.logged_at).toDateString() === today));
-  } catch(e) { showToast('Error logging meal'); }
-}
-
 function openWorkoutModal(prefilled) {
   if (!prefilled) { document.getElementById('wk-equipment').value = 'peloton'; document.getElementById('wk-focus').value = ''; }
   document.getElementById('wk-duration').value = '';
