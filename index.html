@@ -617,6 +617,13 @@ svg.ring-svg { transform: rotate(-90deg); }
         <div id="pilates-classes-wrap"><div class="empty-state">Fetching calendar...</div></div>
       </div>
 
+      <!-- Club Pilates totals -->
+      <div class="card" style="grid-column:1/-1">
+        <div class="card-accent-bar" style="background:var(--pink)"></div>
+        <div class="card-label">Club Pilates Stats</div>
+        <div id="pilates-stats-wrap"><div class="empty-state">Fetching calendar...</div></div>
+      </div>
+
 
     </div>
   </div>
@@ -2930,11 +2937,12 @@ async function fetchPilatesClasses() {
   if (!wrap) return;
   try {
     let text;
-    const r = await fetch(PILATES_ICS);
+    const r = await fetch(PILATES_ICS, { headers: { 'Authorization': `Bearer ${token}` } });
     if (!r.ok) throw new Error(r.status);
     text = await r.text();
-    pilatesEvents = parseICS(text);
+    pilatesEvents = parseICS(text).filter(isClubPilates);
     renderPilatesClasses();
+    renderPilatesStats();
   } catch(e) {
     wrap.innerHTML = `<div class="empty-state" style="color:var(--orange)">⚠ Error: ${e.message}</div>`;
   }
@@ -2999,9 +3007,55 @@ function parseICS(raw) {
 	const start = _icsParseDate(b, 'DTSTART');
     const end   = _icsParseDate(b, 'DTEND');
     const summary = get('SUMMARY');
-    if (start && summary) events.push({ summary, start, end, location: get('LOCATION') });
+    if (start && summary) events.push({ summary: icsText(summary), start, end, location: icsText(get('LOCATION')) });
   }
   return events.sort((a,b) => a.start - b.start);
+}
+
+// Calendar files escape line breaks and commas in text.
+function icsText(value) {
+  return value.replace(/\\n/gi, ', ').replace(/\\([,;\\])/g, '$1');
+}
+
+// Her calendar also holds other appointments. Classes always have a location starting with "ClubPilates".
+function isClubPilates(event) {
+  return /^\s*club\s*pilates/i.test(event.location || '');
+}
+
+// Classes that have finished, leaving out waitlisted, pending and cancelled ones.
+function completedPilates() {
+  const now = new Date();
+  return pilatesEvents.filter(e =>
+    now >= (e.end || new Date(e.start.getTime() + 3600000)) && !/waitlist|cancell?ed|pending/i.test(e.summary));
+}
+
+function renderPilatesStats() {
+  const wrap = document.getElementById('pilates-stats-wrap');
+  if (!wrap) return;
+  const taken = completedPilates();
+  if (!taken.length) {
+    wrap.innerHTML = '<div class="empty-state">No completed Club Pilates classes yet</div>';
+    return;
+  }
+  const tally = nameOf => {
+    const counts = new Map();
+    for (const e of taken) counts.set(nameOf(e), (counts.get(nameOf(e)) || 0) + 1);
+    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  };
+  // "CP Reformer Flow 1.5 (50 Mins)" -> "Reformer Flow 1.5"
+  const classes = tally(e => e.summary.replace(/^CP\s+/i, '').replace(/\s*\(\d+\s*mins?\)\s*$/i, '').trim());
+  // "ClubPilates Winter Garden, 13848 Tilden Rd..." -> "Winter Garden"
+  const studios = tally(e => e.location.replace(/^\s*club\s*pilates\s*/i, '').split(',')[0].trim() || 'Club Pilates');
+  const list = (title, rows) => `<div style="flex:1;min-width:240px">
+      <div style="font-size:0.62rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted2);margin-bottom:6px">${title}</div>
+      ${rows.map(([name, count]) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--border);font-size:0.8rem">
+        <span>${escapeGymDetail(name)}</span>
+        <span style="font-family:'JetBrains Mono',monospace;color:var(--muted2);white-space:nowrap"><strong style="color:var(--pink)">${count}</strong> · ${Math.round(count / taken.length * 100)}%</span>
+      </div>`).join('')}
+    </div>`;
+  const since = taken[0].start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  wrap.innerHTML = `<div style="font-size:0.84rem;margin-bottom:14px"><strong style="color:var(--pink)">${taken.length}</strong> class${taken.length === 1 ? '' : 'es'} taken since ${since}. Most visited: <strong>${escapeGymDetail(studios[0][0])}</strong></div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap">${list('Classes', classes)}${list('Locations', studios)}</div>`;
 }
 
 function renderPilatesClasses() {
@@ -3049,8 +3103,8 @@ function renderPilatesClasses() {
       return `<div style="${isPast && isToday ? 'opacity:0.45;' : ''}display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--s2);border-radius:var(--radius-sm);border:1px solid ${isNow ? 'rgba(200,255,87,0.3)' : 'transparent'}">
         <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted2);white-space:nowrap;min-width:74px">${timeStr}</div>
         <div style="flex:1">
-          <div style="font-size:0.84rem;font-weight:700">${e.summary}</div>
-          ${e.location ? `<div style="font-size:0.65rem;color:var(--muted2);margin-top:2px">📍 ${e.location}</div>` : ''}
+          <div style="font-size:0.84rem;font-weight:700">${escapeGymDetail(e.summary)}</div>
+          ${e.location ? `<div style="font-size:0.65rem;color:var(--muted2);margin-top:2px">📍 ${escapeGymDetail(e.location)}</div>` : ''}
           ${durMin ? `<div style="font-size:0.62rem;color:var(--muted2);margin-top:1px">${durMin} min</div>` : ''}
         </div>
         ${badge}
