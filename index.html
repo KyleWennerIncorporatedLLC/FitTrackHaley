@@ -1089,12 +1089,23 @@ const MUSCLE_ELEMENTS = {
   adductors:  ['m-hip-l', 'm-hip-r', 'm-adduct-back-l', 'm-adduct-back-r'],
 };
 
+// Exercise catalog muscle -> muscle on the body map. Hip flexors have no shape, so they only appear in the list.
+const CATALOG_TO_MAP = {
+  chest_upper: 'chest', chest_mid: 'chest', chest_lower: 'chest',
+  delt_front: 'front_delt', delt_side: 'front_delt', delt_rear: 'rear_delt',
+  biceps: 'bicep', brachialis: 'bicep', triceps: 'tricep', forearms: 'forearm',
+  traps_upper: 'trap', lats: 'lat', mid_back: 'lat', lower_back: 'lower_back',
+  abs: 'abs', obliques: 'oblique', hip_flexors: 'hip_flexors', adductors: 'adductors',
+  glutes: 'glute', glute_med: 'glute', quads: 'quad', hamstrings: 'hamstring', calves: 'calf',
+};
+
 const MUSCLE_LABELS = {
   chest: 'Chest', front_delt: 'Front Deltoids', rear_delt: 'Rear Deltoids',
   bicep: 'Biceps', tricep: 'Triceps', forearm: 'Forearms',
   trap: 'Traps', lat: 'Lats / Back', lower_back: 'Lower Back',
   abs: 'Abs', oblique: 'Obliques',
   glute: 'Glutes', quad: 'Quads', hamstring: 'Hamstrings', calf: 'Calves',
+  adductors: 'Adductors', hip_flexors: 'Hip Flexors',
 };
 
 // ─────────────────────────────────────────────────────
@@ -1195,6 +1206,7 @@ async function loadDashboard() {
     renderBodyCompTable();
     // Last, so a Plans problem can't hold up the dashboard.
     await loadRoutines();
+    addWorkedMuscles();
     loadSuggestedPlan();
   } catch(e) {
     console.error('Dashboard load error:', e);
@@ -1274,6 +1286,34 @@ function detectMuscles(focusArea) {
   return matched;
 }
 
+// Gym Monster workouts: use the muscles of the exercises actually done, as in the
+// workout details. Workouts without set data keep the focus-area text match.
+async function addWorkedMuscles() {
+  const data = dashData;
+  try {
+    const sessions = await api(`/gm/sessions?user_id=${userId}&days=8`);
+    if (!Array.isArray(sessions) || !data) return;
+    const catalogById = new Map(gmExerciseCatalog.map(exercise => [String(exercise.id), exercise]));
+    for (const session of sessions) {
+      const worked = new Set();
+      for (const set of session.sets || []) {
+        if (Number(set.user_id) !== Number(userId)) continue;
+        const exercise = catalogById.get(String(set.exercise_id));
+        for (const muscle of [...(exercise?.primary || []), ...(exercise?.secondary || [])]) worked.add(muscle);
+      }
+      if (!worked.size) continue;
+      const startedAt = new Date(session.started_at).getTime();
+      const workout = (data.recent_gym_workouts || []).find(w => Math.abs(new Date(w.logged_at).getTime() - startedAt) < 1000);
+      if (!workout) continue;
+      workout.muscles = [...new Set([...worked].map(muscle => CATALOG_TO_MAP[muscle]).filter(Boolean))];
+      workout.chestParts = ['upper', 'mid', 'lower'].filter(part => worked.has(`chest_${part}`));
+    }
+    if (data === dashData) renderMuscleMap();
+  } catch (error) {
+    console.error('addWorkedMuscles error:', error);
+  }
+}
+
 function renderMuscleMap() {
   const gymWorkouts = dashData?.recent_gym_workouts || [];
   const allRecentWorkouts = dashData?.recent_workouts || [];
@@ -1284,14 +1324,16 @@ function renderMuscleMap() {
   );
   const muscleSourceWorkouts = [...gymWorkouts, ...pelotonPilates];
 
+  let chestParts = [];
   const muscleLastWorkedData = {}; // muscle -> { workedAt, isPilates }
   for (const workout of muscleSourceWorkouts) {
-    const muscles = detectMuscles(workout.focus_area);
+    const muscles = workout.muscles || detectMuscles(workout.focus_area);
     const workedAt = new Date(workout.logged_at);
     const isPilates = workout.focus_area?.toLowerCase().includes('pilates');
     for (const muscle of muscles) {
       if (!muscleLastWorkedData[muscle] || workedAt > muscleLastWorkedData[muscle].workedAt) {
         muscleLastWorkedData[muscle] = { workedAt, isPilates };
+        if (muscle === 'chest') chestParts = workout.chestParts || [];
       }
     }
   }
@@ -1327,7 +1369,8 @@ function renderMuscleMap() {
       }
     }
     const hrsLeft = Math.max(recoveryHours - hoursAgo, 0);
-    workedList.push({ muscle, label: MUSCLE_LABELS[muscle] || muscle, hoursAgo, hrsLeft, pct, color });
+    const parts = muscle === 'chest' && chestParts.length ? ` (${chestParts.join(', ')})` : '';
+    workedList.push({ muscle, label: (MUSCLE_LABELS[muscle] || muscle) + parts, hoursAgo, hrsLeft, pct, color });
   }
   workedList.sort((a, b) => a.hoursAgo - b.hoursAgo);
   const listEl = document.getElementById('muscle-worked-list');
